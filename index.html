@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Фото Видео Сайт</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5EFE3;--text:#2B2118;--accent:#B8860B;--accent2:#C9A227;--dark:#1E1712;--cream:#FFFDF8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;font-size:1.167rem}
+h1,h2,h3{font-family:'Cormorant Garamond',serif}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+section{padding:60px 0}
+.sec-title{text-align:center;font-size:2.2rem;margin-bottom:12px}
+.sec-sub{text-align:center;color:#6b5d4f;margin-bottom:40px;max-width:640px;margin-left:auto;margin-right:auto}
+
+/* ШАПКА */
+header{position:sticky;top:0;z-index:900;background:rgba(245,239,227,.93);backdrop-filter:blur(10px);border-bottom:1px solid rgba(43,33,24,.15);padding:12px 0}
+.header-inner{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.5rem}
+nav ul{display:flex;gap:22px;flex-wrap:wrap}
+nav a{font-weight:500;transition:color .2s}
+nav a:hover{color:var(--accent)}
+.burger{display:none;background:none;border:none;font-size:1.6rem;cursor:pointer}
+
+/* ДИНАМИЧЕСКАЯ ПОЛОСА 2 см */
+.top-strip{height:76px;width:100%;position:relative;overflow:hidden;background:var(--dark)}
+.strip-scene{position:absolute;inset:0;opacity:0;transition:opacity 1s ease}
+.strip-scene.active{opacity:1}
+.scene{width:100%;height:100%;position:relative}
+.ph-frame{position:absolute;left:12%;top:12px;height:52px;width:80px;background:#fff;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.4);padding:4px}
+.ph-frame .inner{width:100%;height:38px;border-radius:2px;background:linear-gradient(120deg,#8a6f4d,#c9b28a 45%,#7d8f6a 80%,#9db3c4);filter:grayscale(1) sepia(.6);animation:colorize 5s ease infinite alternate}
+@keyframes colorize{from{filter:grayscale(1) sepia(.6)}to{filter:grayscale(0) sepia(0) saturate(1.2)}}
+.reel{position:absolute;right:18%;top:14px;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at center,#3a2f24 30%,#1E1712 32%);border:3px solid var(--accent2);animation:spin 4s linear infinite}
+.reel::before,.reel::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:3px;background:var(--accent2);transform:translate(-50%,-50%)}
+.reel::after{transform:translate(-50%,-50%) rotate(90deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.film-band{position:absolute;left:0;right:0;bottom:0;height:12px;background:repeating-linear-gradient(90deg,var(--accent2) 0 6px,transparent 6px 14px);opacity:.5;animation:move 6s linear infinite}
+@keyframes move{from{background-position:0 0}to{background-position:56px 0}}
+.cassette{position:absolute;left:38%;top:12px;width:90px;height:54px;background:#2f2a22;border:2px solid var(--accent2);border-radius:6px}
+.cassette .hole{position:absolute;top:16px;width:18px;height:18px;border-radius:50%;background:#f5efe3;animation:spin 3s linear infinite}
+.hole.l{left:10px}.hole.r{right:10px}
+.cassette .tape{position:absolute;top:26px;left:26px;right:26px;height:6px;background:#8a6f4d;border-radius:3px}
+.chars{position:absolute;right:8%;top:10px;display:flex;gap:8px;align-items:flex-end}
+.char{width:26px;height:40px;background:var(--accent2);border-radius:13px 13px 4px 4px;opacity:.15;animation:pop 2s ease infinite alternate}
+.char:nth-child(2){animation-delay:.4s;background:#9db3c4}
+.char:nth-child(3){animation-delay:.8s;background:#c97b5a}
+@keyframes pop{from{opacity:.15;transform:translateY(8px)}to{opacity:.9;transform:translateY(0)}}
+.strip-caption{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#f5efe3;font-size:.85rem;letter-spacing:.5px;opacity:.85}
+
+/* ГЕРОЙ */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:70px}
+.hero h1{font-size:3rem;line-height:1.1;margin-bottom:16px}
+.hero p{font-size:1.15rem;color:#55483b;margin-bottom:28px}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:14px 32px;border-radius:6px;font-weight:600;border:none;cursor:pointer;transition:background .2s,transform .1s;font-size:1rem}
+.btn:hover{background:var(--accent2);transform:scale(1.02)}
+.polaroids{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;align-items:flex-start}
+.polaroid{width:150px;height:auto;background:#fff;padding:8px 8px 30px;box-shadow:0 4px 14px rgba(0,0,0,.18);position:relative;transition:transform .3s;cursor:pointer;overflow:hidden}
+.polaroid:nth-child(1){transform:rotate(-6deg)}
+.polaroid:nth-child(2){transform:rotate(4deg)}
+.polaroid:nth-child(3){transform:rotate(-2deg)}
+.polaroid:hover{transform:rotate(0) scale(1.05);z-index:5}
+.polaroid:not(.has-media){min-height:170px;display:flex;align-items:center;justify-content:center}
+.polaroid img{width:100%;height:auto;display:block}
+.polaroid .cap{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-style:italic;font-size:.75rem}
+
+/* УСЛУГИ */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.svc{background:var(--cream);border:1px solid rgba(184,134,11,.4);border-radius:10px;padding:24px;transition:box-shadow .3s,transform .3s}
+.svc:hover{box-shadow:0 12px 30px rgba(0,0,0,.1);transform:translateY(-4px)}
+.svc-num{color:var(--accent);font-weight:700;font-size:.85rem;letter-spacing:2px}
+.svc h3{font-size:1.35rem;margin:8px 0 10px}
+.svc p{color:#55483b;font-size:.95rem}
+
+/* ДО/ПОСЛЕ */
+.ba-wrap{max-width:760px;margin:0 auto 50px}
+.ba-title{text-align:center;font-style:italic;color:#d9c9a8;margin-bottom:12px}
+.ba-container{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.15);border:3px solid var(--accent2);background:#2a2219}
+.ba-after{position:relative;display:block}
+.ba-after img,.ba-after video{display:block;width:100%;height:auto}
+.ba-after:not(.has-media){aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
+.ba-before{position:absolute;inset:0;z-index:2;overflow:hidden;clip-path:inset(0 50% 0 0);background:#2a2219}
+.ba-before img,.ba-before video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba-before:not(.has-media){display:flex;align-items:center;justify-content:center}
+.ba-handle{position:absolute;top:0;bottom:0;left:50%;width:4px;background:#fff;transform:translateX(-50%);cursor:col-resize;z-index:5}
+.ba-handle::before{content:"⇔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text);font-size:1.1rem;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.ba-label{position:absolute;top:12px;font-size:.8rem;background:rgba(0,0,0,.55);color:#fff;padding:3px 10px;border-radius:12px;z-index:6}
+.ba-label.l{left:12px}.ba-label.r{right:12px}
+.slot-btns{display:flex;gap:10px;justify-content:center;margin-top:10px}
+
+.dark-sec{background:var(--dark);color:#f5efe3}
+.dark-sec .sec-title{color:#f0e3c0}
+
+/* ПРИМЕРЫ РАБОТ */
+.works-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-top:10px;align-items:start}
+.work-cell{display:flex;flex-direction:column}
+.work-item{position:relative;border:2px dashed var(--accent);border-radius:10px;background:#2a2219;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.work-item:not(.has-media){aspect-ratio:3/4;min-height:260px}
+.work-item img{display:block;width:100%;height:auto}
+.work-item video{display:block;width:100%;height:auto}
+.slot-ph{position:relative;text-align:center;color:#b3a48f;padding:16px;font-size:.9rem}
+.slot-ph .icon{font-size:2.6rem;display:block;margin-bottom:8px;color:var(--accent2)}
+.edit-btn{background:var(--accent);color:#fff;border:none;padding:7px 14px;border-radius:6px;cursor:pointer;font-size:.85rem;display:none}
+body.editing .edit-btn{display:inline-block}
+.work-cap{margin-top:8px;text-align:center;font-style:italic;color:#d9c9a8;font-size:.9rem}
+
+/* ЗНАЧОК «ЗАМЕНИТЬ» В РЕЖИМЕ ПРАВКИ */
+body.editing [data-media]{cursor:pointer}
+body.editing [data-media] video{pointer-events:none}
+body.editing .work-item.has-media::after,
+body.editing .polaroid.has-media::after,
+body.editing .ba-after.has-media::after,
+body.editing .ba-before.has-media::after{
+  content:"✏ заменить";position:absolute;top:8px;right:8px;z-index:12;
+  background:var(--accent);color:#fff;font-size:.75rem;padding:4px 10px;border-radius:6px;
+}
+
+/* ЦЕНЫ */
+.prices{background:var(--cream);border-radius:12px;padding:30px;border:1px solid rgba(43,33,24,.08)}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:22px}
+.price-cell{background:#fff;padding:16px;border-radius:8px;border:1px solid #e9e5de}
+.price-cell b{display:block;font-size:.95rem;margin-bottom:6px}
+.price-cell .val{font-size:1.25rem;font-weight:700;color:var(--accent)}
+.price-note{margin-top:16px;font-size:.85rem;color:#776b5f;text-align:center}
+
+/* ШАГИ */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.step{background:var(--cream);border-radius:10px;padding:22px;border:1px solid rgba(184,134,11,.35)}
+.step b{display:block;color:var(--accent);font-size:1.6rem;font-family:'Cormorant Garamond',serif;margin-bottom:8px}
+
+/* ЗАКАЗ */
+.order{background:var(--dark);color:#f5efe3;border-radius:14px;padding:46px 24px;text-align:center}
+.order h2{color:#f0e3c0;margin-bottom:10px}
+.contacts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;max-width:820px;margin:28px auto}
+.ccard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:18px 12px;border-radius:10px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.ccard .ci{font-size:1.6rem}
+.ccard .cl{font-size:.78rem;opacity:.75}
+.ccard a{margin-top:6px;background:transparent;color:#f5efe3;border:1px solid rgba(255,255,255,.45);padding:7px 14px;border-radius:6px;cursor:pointer;font-weight:500;font-size:.9rem}
+.ccard a:hover{background:rgba(255,255,255,.14);border-color:#fff}
+.order-big{margin-top:14px;font-size:1.05rem}
+.order-big a{color:var(--accent2)}
+
+/* ФРИЛАНС + ОТЗЫВЫ */
+.freelance ul{max-width:760px;margin:20px auto 0}
+.freelance li{padding:10px 0 10px 30px;position:relative;border-bottom:1px dashed rgba(43,33,24,.15)}
+.freelance li::before{content:"✦";position:absolute;left:4px;color:var(--accent)}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:10px}
+.rev{background:var(--cream);border-radius:10px;padding:22px;border:1px solid rgba(43,33,24,.1)}
+.rev .who{margin-top:12px;font-style:italic;color:#6b5d4f;font-size:.9rem}
+
+/* ПОДВАЛ */
+footer{background:var(--dark);color:#b3a48f;text-align:center;padding:36px 20px;margin-top:30px}
+footer a{color:var(--accent2)}
+.src-note{font-size:.85rem;opacity:.75;margin-bottom:10px}
+
+
+/* ВИДЕО-ПЛЁНКА В ШАПКЕ (вся ширина страницы) */
+.film-hero{position:relative;width:100%;background:#241d15;cursor:pointer;overflow:hidden}
+.film-perf{height:20px;background-image:repeating-linear-gradient(90deg,transparent 0 9px,#f5efe3 9px 17px,transparent 17px 26px);opacity:.85}
+.film-stage{position:relative;height:clamp(240px,42vw,520px);display:flex;align-items:center;justify-content:center}
+.film-stage .slot-ph{position:relative;z-index:2;text-align:center;color:#b3a48f;padding:16px;font-size:.95rem}
+.film-stage .slot-ph .icon{font-size:2.8rem;display:block;margin-bottom:8px;color:var(--accent2)}
+.film-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.film-hero.has-media video{pointer-events:auto}
+
+/* РАМКИ «ПРИМЕРЫ РАБОТ» — ОДИНАКОВЫЕ */
+.work-item{aspect-ratio:3/4}
+.work-item img,.work-item video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ВИДЕО И ФОТО НА ВЕСЬ ЭКРАН */
+video:fullscreen{width:100%;height:100%;object-fit:contain;background:#000}
+#lightbox{position:fixed;inset:0;background:rgba(20,15,10,.93);display:none;align-items:center;justify-content:center;z-index:2000;cursor:zoom-out;padding:24px}
+#lightbox.show{display:flex}
+#lightbox img{max-width:100%;max-height:100%;background:#fff;padding:10px;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+
+/* РЕЖИМ АДМИНА */
+#gear{position:fixed;right:12px;bottom:12px;width:26px;height:26px;padding:12px;box-sizing:content-box;border-radius:50%;background:transparent;color:inherit;border:none;font-size:14px;cursor:pointer;z-index:1200;opacity:.22;box-shadow:none;transition:opacity .3s}
+#gear:hover{opacity:.9}
+#admin-bar{position:fixed;top:0;left:0;right:0;z-index:1500;background:#111;color:#fff;display:none;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+#admin-bar.show{display:flex}
+#admin-bar input{background:#2a2a2a;color:#fff;border:1px solid #555;border-radius:5px;padding:6px 10px;font-size:.85rem;width:190px}
+#admin-bar button{background:var(--accent);color:#fff;border:none;padding:7px 14px;border-radius:6px;cursor:pointer;font-size:.85rem}
+#admin-bar button.gray{background:#555}
+body.editing [data-edit]{outline:1.5px dashed var(--accent2);outline-offset:3px;cursor:text;min-height:1em}
+body.editing header{top:52px}
+.msg{position:fixed;bottom:84px;right:18px;z-index:1600;padding:12px 18px;border-radius:8px;color:#fff;font-size:.9rem;display:none;max-width:320px}
+.msg.ok{background:#2e7d32}.msg.err{background:#b3261e}
+@media(max-width:820px){
+ .hero{grid-template-columns:1fr}
+ nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:16px 20px;border-bottom:1px solid rgba(43,33,24,.15)}
+ nav.open ul{display:flex}
+ .burger{display:block}
+ h1{font-size:2.2rem}
+}
+</style>
+</head>
+<body>
+
+<div id="admin-bar">
+  <strong style="margin-right:8px">🔧 Режим администратора</strong>
+  <input id="c-phone" placeholder="Телефон">
+  <input id="c-email" placeholder="Почта">
+  <input id="c-wa" placeholder="WhatsApp (wa.me/7...)">
+  <input id="c-max" placeholder="Ссылка MAX">
+  <button onclick="saveAll()">💾 Сохранить всё</button>
+  <button class="gray" onclick="changePass()">🔑 Сменить пароль</button>
+  <button onclick="downloadBaked()">⬇ Скачать копию с правками</button>
+  <button class="gray" onclick="resetAll()">↩ Сбросить всё</button>
+  <button class="gray" onclick="exitAdmin()">✕ Выйти</button>
+</div>
+
+<header>
+  <div class="container header-inner">
+    <div class="logo" data-edit="logo">Фото Видео Сайт</div>
+    <nav id="nav">
+      <ul>
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#works">Примеры работ</a></li>
+        <li><a href="#prices">Цены</a></li>
+        <li><a href="#order">Заказать</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+    <button class="burger" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<!-- ДИНАМИЧЕСКАЯ ПОЛОСА (высота 2 см = 76px) -->
+<div class="film-hero" data-media="topfilm" data-type="video" data-src="video01.mp4" title="Клик — вставить видео (режим правки)">
+  <div class="film-perf"></div>
+  <div class="film-stage">
+    <div class="slot-ph"><span class="icon">🎞</span>Видеоплёнка<br><small>клик — вставить видео (до 200 МБ)</small></div>
+  </div>
+  <div class="film-perf"></div>
+</div>
+
+<section id="hero" class="container">
+  <div class="hero">
+    <div>
+      <h1 data-edit="h1">Оживим память — сохраним её в кадре</h1>
+      <p data-edit="hero-sub">Реставрируем и раскрашиваем старые фото, оживляем их, создаём мультфильмы и сказки про ваших детей и внуков, оцифровываем видеокассеты, расшифровываем записи, пишем песни на заказ и делаем сайты под ваши задачи.</p>
+      <a class="btn" href="#order">Заказать работу</a>
+    </div>
+    <div class="polaroids">
+      <div class="polaroid" data-media="poly1" data-type="photo" data-src="photo01.jpg"><div class="slot-ph"><span class="icon">🖼</span>Фото-пример<br><small>клик — вставить</small></div><div class="cap" data-edit="poly1cap">Татьяна, 1978</div></div>
+      <div class="polaroid" data-media="poly2" data-type="photo" data-src="photo02.jpg"><div class="slot-ph"><span class="icon">🖼</span>Фото-пример<br><small>клик — вставить</small></div><div class="cap" data-edit="poly2cap">Дед и бабушка</div></div>
+      <div class="polaroid" data-media="poly3" data-type="photo" data-src="photo03.jpg"><div class="slot-ph"><span class="icon">🖼</span>Фото-пример<br><small>клик — вставить</small></div><div class="cap" data-edit="poly3cap">Дети на даче</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <h2 class="sec-title" data-edit="svc-title">Наши услуги</h2>
+    <p class="sec-sub" data-edit="svc-sub">Берём и большие проекты, и маленькие задачи. Показываем результат до оплаты.</p>
+    <div class="services">
+      <div class="svc"><div class="svc-num">01</div><h3 data-edit="s1t">Ретушь и восстановление фото</h3><p data-edit="s1d">Убираем царапины, пятна, заломы. Возвращаем чёткость лицам.</p></div>
+      <div class="svc"><div class="svc-num">02</div><h3 data-edit="s2t">Цветное из чёрно-белого</h3><p data-edit="s2d">Колоризация: ч/б снимок расцветает естественными, достоверными цветами.</p></div>
+      <div class="svc"><div class="svc-num">03</div><h3 data-edit="s3t">Оживление фотографий</h3><p data-edit="s3d">Статичный снимок превращается в видео 10–20 секунд: человек моргает, улыбается, слегка двигается.</p></div>
+      <div class="svc"><div class="svc-num">04</div><h3 data-edit="s4t">Мультфильмы с героями-детьми</h3><p data-edit="s4d">Рисуем персонажей, похожих на ваших детей и внуков. Мультик к дню рождения или семейная история.</p></div>
+      <div class="svc"><div class="svc-num">05</div><h3 data-edit="s5t">Персональные сказки</h3><p data-edit="s5d">Пишем сказку, где герои — ваши дети и внуки. С иллюстрациями, в аудио- и видеоформате.</p></div>
+      <div class="svc"><div class="svc-num">06</div><h3 data-edit="s6t">Оцифровка видеокассет</h3><p data-edit="s6d">VHS, VHS-C, S-VHS, Video8, Hi8, MiniDV → MP4. Магнитная лента стареет — спасайте записи, пока они читаются.</p></div>
+      <div class="svc"><div class="svc-num">07</div><h3 data-edit="s7t">Сайт-лендинг под ваши задачи</h3><p data-edit="s7d">Одностраничный сайт для вашего дела: визитка, портфолио, витрина услуг. Под ключ.</p></div>
+      <div class="svc"><div class="svc-num">08</div><h3 data-edit="s8t">Набор текста с голоса</h3><p data-edit="s8d">Расшифруем диктофонную запись, лекцию или интервью в аккуратный текст — Word или PDF.</p></div>
+      <div class="svc"><div class="svc-num">09</div><h3 data-edit="s9t">Расшифровка видеоконференции</h3><p data-edit="s9d">Из записи Zoom, Meet или Telegram с аудио сделаем точный текст встречи с указанием, кто что сказал.</p></div>
+      <div class="svc"><div class="svc-num">10</div><h3 data-edit="s10t">Написание песни на заказ</h3><p data-edit="s10d">Песня под любой повод с вашими данными: юбилей, свадьба, поздравление коллеге. Текст и мелодия — можно с записью исполнения.</p></div>
+      <div class="svc"><div class="svc-num">11</div><h3 data-edit="s11t">Слайд-шоу из фото с музыкой</h3><p data-edit="s11d">Фотопленка из семейных снимков под любимую песню — к юбилею, свадьбе или выпускному.</p></div>
+      <div class="svc"><div class="svc-num">12</div><h3 data-edit="s12t">Расшифровка рукописей</h3><p data-edit="s12d">Распознаем почерк в старых письмах, дневниках и записках, оформим в читаемый текст или семейную книгу.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="works" class="dark-sec">
+  <div class="container">
+    <h2 class="sec-title" data-edit="w-title">До и после</h2>
+    <p class="sec-sub" data-edit="w-sub">Потяните золотой разделитель, чтобы увидеть разницу.</p>
+
+    <div class="ba-wrap">
+      <div class="ba-title" data-edit="ba1t">КОЛОРИЗАЦИЯ</div>
+      <div class="ba-container" id="ba1">
+        <div class="ba-after" data-media="ba1-after" data-type="photo" data-src="photo04.jpg"><div class="slot-ph"><span class="icon">🖼</span>Вставьте фото «после»</div></div>
+        <div class="ba-before" data-media="ba1-before" data-type="photo" data-src="photo05.jpg"><div class="slot-ph"><span class="icon">🖼</span>Вставьте фото «до»</div></div>
+        <div class="ba-handle"></div>
+        <div class="ba-label l">до</div><div class="ba-label r">после</div>
+      </div>
+      <div class="slot-btns">
+        <button class="edit-btn" onclick="pickMedia('ba1-before')">✏ вставить «до»</button>
+        <button class="edit-btn" onclick="pickMedia('ba1-after')">✏ вставить «после»</button>
+      </div>
+    </div>
+
+    <div class="ba-wrap">
+      <div class="ba-title" data-edit="ba2t">ВОССТАНОВЛЕНИЕ </div>
+      <div class="ba-container" id="ba2">
+        <div class="ba-after" data-media="ba2-after" data-type="photo" data-src="photo06.jpg"><div class="slot-ph"><span class="icon">🖼</span>Вставьте фото «после»</div></div>
+        <div class="ba-before" data-media="ba2-before" data-type="photo" data-src="photo07.jpg"><div class="slot-ph"><span class="icon">🖼</span>Вставьте фото «до»</div></div>
+        <div class="ba-handle"></div>
+        <div class="ba-label l">до</div><div class="ba-label r">после</div>
+      </div>
+      <div class="slot-btns">
+        <button class="edit-btn" onclick="pickMedia('ba2-before')">✏ вставить «до»</button>
+        <button class="edit-btn" onclick="pickMedia('ba2-after')">✏ вставить «после»</button>
+      </div>
+    </div>
+
+    <h2 class="sec-title" data-edit="ex-title" style="margin-top:40px">Примеры работ</h2>
+    <div class="works-grid">
+      <div class="work-cell"><div class="work-item" data-media="w1" data-type="photo" data-src="photo08.jpg"><div class="slot-ph"><span class="icon">🖼</span>Фото: реставрация</div></div><div class="work-cap" data-edit="w1c">Реставрация старого фото</div></div>
+      <div class="work-cell"><div class="work-item" data-media="w2" data-type="photo" data-src="photo09.jpg"><div class="slot-ph"><span class="icon">🖼</span>Фото: колоризация</div></div><div class="work-cap" data-edit="w2c">Ч/б снимок стал цветным</div></div>
+      <div class="work-cell"><div class="work-item" data-media="w3" data-type="video" data-src="video02.mp4"><div class="slot-ph"><span class="icon">▶</span>Видео: оживлённая фотография</div></div><div class="work-cap" data-edit="w3c">Ожившее фото, 15 секунд</div></div>
+      <div class="work-cell"><div class="work-item" data-media="w4" data-type="photo" data-src="photo10.jpg"><div class="slot-ph"><span class="icon">🖼</span>Фото: герои мультика</div></div><div class="work-cap" data-edit="w4c">Герои, похожие на детей</div></div>
+      <div class="work-cell"><div class="work-item" data-media="w5" data-type="video" data-src="video03.mp4"><div class="slot-ph"><span class="icon">▶</span>Видео: фрагмент мультика</div></div><div class="work-cap" data-edit="w5c">Мультфильм к дню рождения</div></div>
+      <div class="work-cell"><div class="work-item" data-media="w6" data-type="photo" data-src="photo11.jpg"><div class="slot-ph"><span class="icon">🖼</span>Фото: обложка сказки</div></div><div class="work-cap" data-edit="w6c">Персональная сказка</div></div>
+      <div class="work-cell"><div class="work-item" data-media="w7" data-type="video" data-src="video04.mp4"><div class="slot-ph"><span class="icon">▶</span>Видео: поздравление</div></div><div class="work-cap" data-edit="w7c">Видео-поздравление к юбилею</div></div>
+      <div class="work-cell"><div class="work-item" data-media="w8" data-type="photo" data-src="photo12.jpg"><div class="slot-ph"><span class="icon">🖼</span>Фото: сайт-лендинг</div></div><div class="work-cap" data-edit="w8c">Сайт под ключ</div></div>
+      <div class="work-cell"><div class="work-item" data-media="w10" data-type="photo" data-src="photo13.jpg"><div class="slot-ph"><span class="icon">🎵</span>Фото: текст песни</div></div><div class="work-cap" data-edit="w10c">Песня, написанная для заказчика</div></div>
+      <div class="work-cell"><div class="work-item" data-media="w11" data-type="photo" data-src="photo14.jpg"><div class="slot-ph"><span class="icon">📄</span>Фото: расшифровка встречи</div></div><div class="work-cap" data-edit="w11c">Текст видеоконференции</div></div>
+      <div class="work-cell"><div class="work-item" data-media="w12" data-type="video" data-src="video06.mp4"><div class="slot-ph"><span class="icon">▶</span>Видео: слайд-шоу с музыкой</div></div><div class="work-cap" data-edit="w12c">Фотопленка к юбилею</div></div>
+      <div class="work-cell"><div class="work-item" data-media="w13" data-type="video" data-src="video07.mp4"><div class="slot-ph"><span class="icon">📼</span>Видео: оцифровка кассеты</div></div><div class="work-cap" data-edit="w13c">Семейный архив с VHS — теперь в MP4</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="container">
+    <h2 class="sec-title" data-edit="p-title">Цены</h2>
+    <div class="prices">
+      <div class="price-grid">
+        <div class="price-cell"><b data-edit="p1t">Ретушь и восстановление</b><span class="val" data-edit="p1v">от 200 ₽</span></div>
+        <div class="price-cell"><b data-edit="p2t">Колоризация ч/б фото</b><span class="val" data-edit="p2v">от 200 ₽</span></div>
+        <div class="price-cell"><b data-edit="p3t">Оживление фото</b><span class="val" data-edit="p3v">от 300 ₽</span></div>
+        <div class="price-cell"><b data-edit="p4t">Мультфильм с героями</b><span class="val" data-edit="p4v">от 5 000 ₽</span></div>
+        <div class="price-cell"><b data-edit="p5t">Персональная сказка</b><span class="val" data-edit="p5v">от 2 500 ₽</span></div>
+        <div class="price-cell"><b data-edit="p6t">Оцифровка кассеты (1 час)</b><span class="val" data-edit="p6v">от 1 000 ₽</span></div>
+        <div class="price-cell"><b data-edit="p7t">Сайт-лендинг под ключ</b><span class="val" data-edit="p7v">от 15 000 ₽</span></div>
+        <div class="price-cell"><b data-edit="p8t">Набор текста с голоса</b><span class="val" data-edit="p8v">от 100 ₽</span></div>
+        <div class="price-cell"><b data-edit="p9t">Расшифровка видеоконференции</b><span class="val" data-edit="p9v">от 500 ₽</span></div>
+        <div class="price-cell"><b data-edit="p10t">Песня на заказ</b><span class="val" data-edit="p10v">от 3 000 ₽</span></div>
+        <div class="price-cell"><b data-edit="p12t">Слайд-шоу из фото</b><span class="val" data-edit="p12v">от 2 000 ₽</span></div>
+        <div class="price-cell"><b data-edit="p13t">Расшифровка рукописей (1 страница)</b><span class="val" data-edit="p13v">от 500 ₽</span></div>
+      </div>
+      <div class="price-note" data-edit="p-note">Точная цена зависит от объёма и состояния материала.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="sec-title" data-edit="how-title">Как заказать</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><span data-edit="st1">Пишете или звоните нам любым способом.</span></div>
+      <div class="step"><b>2</b><span data-edit="st2">Присылаете фото, видео, кассеты или запись, обсуждаем задачу.</span></div>
+      <div class="step"><b>3</b><span data-edit="st3">Делаем работу и показываем результат до оплаты. Не понравится — переделаем бесплатно.</span></div>
+      <div class="step"><b>4</b><span data-edit="st4">Отдаём готовый файл и бережно возвращаем оригиналы.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <div class="container order">
+    <h2 data-edit="o-title">Заказать работу</h2>
+    <p data-edit="o-sub">Выберите удобный способ связи — ответим быстро.</p>
+    <div class="contacts-grid">
+      <div class="ccard"><div class="ci">✉️</div><div class="cl">Написать на почту</div><a data-clink="email" href="mailto:aprokop2008@yandex.ru">Написать</a></div>
+      <div class="ccard"><div class="ci">📞</div><div class="cl">Позвонить</div><a data-clink="phone" href="tel:+79145646991">Позвонить</a></div>
+      <div class="ccard"><div class="ci">💬</div><div class="cl">WhatsApp</div><a data-clink="wa" href="https://wa.me/79145646991" target="_blank">WhatsApp</a></div>
+      <div class="ccard"><div class="ci">🟣</div><div class="cl">Макс</div><a data-clink="max" href="https://max.ru/u/f9LHodD0cOIUTOaa20xs4RrwUdm0D9thIP0KAGryFqspwWwkczxWkiKaTlM" target="_blank">Написать в MAX</a></div>
+    </div>
+    <div class="order-big">Телефон: <a data-clink="phone2" href="tel:+79145646991" data-cfield="phone">+7 914 564-69-91</a> · Почта: <a data-clink="email2" data-cfield="email" href="mailto:aprokop2008@yandex.ru">aprokop2008@yandex.ru</a></div>
+  </div>
+</section>
+
+<section class="freelance">
+  <div class="container">
+    <h2 class="sec-title" data-edit="f-title">Открыты к разовым и постоянным заказам</h2>
+    <p class="sec-sub" data-edit="f-sub">.</p>
+    <ul>
+      <li data-edit="f1">Обработка фото для объявлений и соцсетей</li>
+      <li data-edit="f2">Восстановление архивных снимков для музея или школы</li>
+      <li data-edit="f3">Видеооткрытка на юбилей или свадьбу</li>
+      <li data-edit="f4">Оцифровка семейного видеоархива целиком</li>
+      <li data-edit="f5">Заставка-мультик для детского сада или кружка</li>
+      <li data-edit="f6">Лендинг для частного мастера или небольшой студии</li>
+      <li data-edit="f7">Расшифровка вебинаров, встреч и лекций в текст</li>
+      <li data-edit="f8">Песни и стихи на заказ к праздникам и корпоративам</li>
+      <li data-edit="f9">Озвучка рекламных роликов и обучающих видео</li>
+    </ul>
+  </div>
+</section>
+
+<section class="dark-sec">
+  <div class="container">
+    <h2 class="sec-title" data-edit="r-title">Отзывы</h2>
+    <div class="reviews">
+      <div class="rev"><p data-edit="r1">«Я плакала, когда увидела бабушку молодой. Спасибо вам за 1978 год!»</p><div class="who" data-edit="r1w">Татьяна, Свободный</div></div>
+      <div class="rev"><p data-edit="r2">«Дочка смотрит мультик со своим героем по кругу. Восторг!»</p><div class="who" data-edit="r2w">Ольга, Благовещенск</div></div>
+      <div class="rev"><p data-edit="r3">«Оцифровали все кассеты деда — теперь весь архив в телефоне».</p><div class="who" data-edit="r3w">Сергей, Тында</div></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacts">
+  <div class="src-note">Фотографии на сайте взяты из интернета в свободном доступе и сгенерированы ИИ.</div>
+  <div style="margin:10px 0"><img src="https://count.getloli.com/get/@photo-video-site-fvs?theme=moebooru" alt="Счётчик посещений" style="height:26px;vertical-align:middle"></div>
+  <div id="fsecret" data-edit="foot-line" title="Секретный вход">© 2026 «Фото Видео Сайт». Сохрани память.</div>
+  <p style="margin-top:8px"><a data-clink="phone3" data-cfield="phone" href="tel:+79145646991">+7 914 564-69-91</a> · <a data-clink="email3" data-cfield="email" href="mailto:aprokop2008@yandex.ru">aprokop2008@yandex.ru</a></p>
+</footer>
+
+<button id="gear" onclick="enterAdmin()">⚙</button>
+<div class="msg" id="msg"></div>
+
+<script>
+const PRISTINE_HTML='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+
+/* ---------- ХРАНИЛИЩЕ МЕДИА (IndexedDB) ---------- */
+const DB_NAME='fvs-media',STORE='media';
+let db=null;
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>{r.result.createObjectStore(STORE);};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function saveMedia(id,blob){db=db||await openDB();return new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put({blob},id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
+async function loadAllMedia(){db=db||await openDB();return new Promise((res,rej)=>{const tx=db.transaction(STORE,'readonly');const rq=tx.objectStore(STORE).openCursor();const out={};rq.onsuccess=e=>{const c=e.target.result;if(c){if(c.value&&c.value.blob)out[c.key]=c.value.blob;c.continue();}else res(out);};rq.onerror=()=>rej(rq.error);});}
+
+/* ---------- СООБЩЕНИЯ ---------- */
+function showMsg(text,ok=true){const m=document.getElementById('msg');m.textContent=text;m.className='msg '+(ok?'ok':'err');m.style.display='block';clearTimeout(m._t);m._t=setTimeout(()=>m.style.display='none',4000);}
+
+/* ---------- ПРИМЕНЕНИЕ МЕДИА: кадр растёт под файл ---------- */
+function applyMedia(slot,blob){applyMediaSrc(slot,URL.createObjectURL(blob));}
+function applyMediaSrc(slot,src){
+  const url=src,type=slot.dataset.type;
+  const ph=slot.querySelector('.slot-ph');if(ph)ph.remove();
+  slot.classList.add('has-media');
+  if(type==='video'){
+    let v=slot.querySelector('video');
+    if(!v){slot.innerHTML='';v=document.createElement('video');v.playsInline=true;slot.appendChild(v);}
+    if(slot.dataset.media==='topfilm'){
+      v.controls=false;v.setAttribute('muted','');v.muted=true;v.loop=true;v.autoplay=true;
+    }else{
+      v.controls=true;v.setAttribute('muted','');
+    }
+    v.src=url;
+    if(slot.dataset.media==='topfilm'){v.addEventListener('loadeddata',()=>{v.play().catch(()=>{});});}
+  }else{
+    let img=slot.querySelector('img');
+    if(!img){slot.innerHTML='';img=document.createElement('img');slot.appendChild(img);}
+    img.src=url;
+  }
+}
+
+/* ---------- ВСТАВКА И ЗАМЕНА МЕДИА ---------- */
+function pickMedia(id){
+  const slot=document.querySelector(`[data-media="${id}"]`);
+  if(!slot)return showMsg('Слот не найден',false);
+  const type=slot.dataset.type;
+  const inp=document.createElement('input');
+  inp.type='file';
+  inp.accept=type==='video'?'video/*':'image/*';
+  inp.onchange=async()=>{
+    const f=inp.files[0];if(!f)return;
+    if(type==='video'){
+      if(!f.type.startsWith('video/')&&!/\.(mp4|mov|avi|mkv|webm)$/i.test(f.name))return showMsg('Это не видеофайл. Выберите MP4, MOV, AVI, MKV или WebM.',false);
+      if(f.size>200*1024*1024)return showMsg('Видео больше 200 МБ. Выберите файл поменьше.',false);
+    }else{
+      if(!f.type.startsWith('image/'))return showMsg('Это не изображение.',false);
+      if(f.size>15*1024*1024)return showMsg('Фото больше 15 МБ. Уменьшите файл.',false);
+    }
+    try{await saveMedia(id,f);applyMedia(slot,f);showMsg('Файл сохранён ✔');}
+    catch(e){showMsg('Ошибка сохранения: '+e,false);}
+  };
+  inp.click();
+}
+document.querySelectorAll('[data-media]').forEach(slot=>{
+  slot.addEventListener('click',e=>{
+    if(!document.body.classList.contains('editing'))return;
+    if(e.target.closest('button'))return;
+    pickMedia(slot.dataset.media);
+  });
+});
+
+/* ---------- ПОЛЗУНКИ ДО/ПОСЛЕ ---------- */
+document.querySelectorAll('.ba-container').forEach(c=>{
+  const handle=c.querySelector('.ba-handle'),before=c.querySelector('.ba-before');
+  function setPos(p){p=Math.max(2,Math.min(98,p));before.style.clipPath=`inset(0 ${100-p}% 0 0)`;handle.style.left=p+'%';}
+  setPos(50);
+  handle.addEventListener('pointerdown',e=>{
+    e.preventDefault();
+    const move=ev=>{const r=c.getBoundingClientRect();setPos((ev.clientX-r.left)/r.width*100);};
+    const up=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);};
+    window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);
+  });
+});
+
+/* ---------- ПРОСМОТР: ФОТО НА ВЕСЬ ЭКРАН, ВИДЕО — ПОЛНЫЙ ЭКРАН ---------- */
+const lb=document.createElement('div');lb.id='lightbox';lb.innerHTML='<img alt="">';document.body.appendChild(lb);
+lb.addEventListener('click',()=>lb.classList.remove('show'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('show');});
+function toggleFullscreen(el){
+  if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});return;}
+  if(el.requestFullscreen){el.requestFullscreen().catch(()=>showMsg('Браузер не разрешил полный экран',false));}
+  else if(el.webkitEnterFullscreen){el.webkitEnterFullscreen();}
+  else{showMsg('Полный экран не поддерживается',false);}
+}
+document.querySelectorAll('[data-media]').forEach(slot=>{
+  slot.addEventListener('click',e=>{
+    if(document.body.classList.contains('editing'))return;
+    if(e.target.closest('button')||e.target.closest('.ba-handle'))return;
+    if(!slot.classList.contains('has-media'))return;
+    const v=slot.querySelector('video');
+    if(v){if(!e.target.closest('video'))return;toggleFullscreen(v);return;}
+    const img=slot.querySelector('img');
+    if(img){lb.querySelector('img').src=img.src;lb.classList.add('show');}
+  });
+});
+
+/* ---------- АДМИНИСТРИРОВАНИЕ ---------- */
+const PASS_KEY='fvs-pass',TEXT_KEY='fvs-texts',CONT_KEY='fvs-contacts';
+const CONT_DEF={phone:'+7 914 564-69-91',email:'aprokop2008@yandex.ru',wa:'https://wa.me/79145646991',max:'https://max.ru/u/f9LHodD0cOIUTOaa20xs4RrwUdm0D9thIP0KAGryFqspwWwkczxWkiKaTlM'};
+function getPass(){return localStorage.getItem(PASS_KEY)||'admin';}
+const digits=s=>(s||'').replace(/[^\d+]/g,'');
+function applyContacts(c){
+  document.querySelectorAll('[data-cfield]').forEach(el=>{
+    const key=el.dataset.cfield==='phone'?'phone':'email';
+    el.textContent=c[key]||el.textContent;
+  });
+  document.querySelectorAll('[data-clink^="phone"]').forEach(a=>a.href='tel:'+digits(c.phone).replace('+',''));
+  document.querySelectorAll('[data-clink^="email"]').forEach(a=>a.href='mailto:'+(c.email||''));
+  const wa=document.querySelector('[data-clink="wa"]');if(wa)wa.href=c.wa;
+  const mx=document.querySelector('[data-clink="max"]');if(mx)mx.href=c.max;
+}
+function loadState(){
+  try{const c=JSON.parse(localStorage.getItem(CONT_KEY)||'null')||CONT_DEF;applyContacts(c);
+    document.getElementById('c-phone').value=c.phone;document.getElementById('c-email').value=c.email;
+    document.getElementById('c-wa').value=c.wa;document.getElementById('c-max').value=c.max;}catch(e){}
+  try{const t=JSON.parse(localStorage.getItem(TEXT_KEY)||'{}');for(const k in t){const el=document.querySelector(`[data-edit="${k}"]`);if(el)el.innerHTML=t[k];}}catch(e){}
+}
+function saveAll(){
+  const t={};document.querySelectorAll('[data-edit]').forEach(el=>t[el.dataset.edit]=el.innerHTML);
+  try{localStorage.setItem(TEXT_KEY,JSON.stringify(t));}catch(e){return showMsg('Не удалось сохранить тексты — хранилище браузера переполнено. Освободите место или сохраните копию через «Скачать копию с правками»',false);}
+  const c={phone:document.getElementById('c-phone').value,email:document.getElementById('c-email').value,wa:document.getElementById('c-wa').value,max:document.getElementById('c-max').value};
+  try{localStorage.setItem(CONT_KEY,JSON.stringify(c));}catch(e){return showMsg('Не удалось сохранить контакты — хранилище браузера переполнено',false);}
+  applyContacts(c);
+  showMsg('Сохранено ✔');
+}
+function enterAdmin(){
+  const p=prompt('Введите пароль администратора:');
+  if(p===null)return;
+  if(p!==getPass())return showMsg('Неверный пароль',false);
+  document.body.classList.add('editing');
+  document.getElementById('admin-bar').classList.add('show');
+  document.querySelectorAll('[data-edit]').forEach(el=>el.contentEditable='true');
+  showMsg('Режим правки включён. Клик по вставленному видео или фото — замена файла.');
+}
+function exitAdmin(){
+  document.body.classList.remove('editing');
+  document.getElementById('admin-bar').classList.remove('show');
+  document.querySelectorAll('[data-edit]').forEach(el=>el.contentEditable='false');
+}
+function changePass(){
+  const p=prompt('Новый пароль:');
+  if(!p)return showMsg('Пароль не изменён',false);
+  localStorage.setItem(PASS_KEY,p);showMsg('Пароль изменён ✔ Запишите его.');
+}
+function resetAll(){
+  if(!confirm('Удалить все правки, фото и видео и вернуть исходный вид?'))return;
+  localStorage.removeItem(TEXT_KEY);localStorage.removeItem(CONT_KEY);localStorage.removeItem(PASS_KEY);
+  if(db){db.close();db=null;}
+  const req=indexedDB.deleteDatabase(DB_NAME);
+  req.onsuccess=req.onerror=req.onblocked=()=>location.reload();
+}
+
+
+/* ---------- ФАЙЛОВЫЙ РЕЖИМ: медиа из папки рядом с HTML ---------- */
+function applyFileMedia(slot){
+  const src=slot.dataset.src,type=slot.dataset.type;
+  const phHTML=slot.innerHTML;
+  slot.classList.add('has-media');
+  const fail=()=>{slot.innerHTML=phHTML;slot.classList.remove('has-media');};
+  if(type==='video'){
+    const v=document.createElement('video');
+    v.playsInline=true;v.setAttribute('muted','');v.muted=true;
+    if(slot.dataset.media==='topfilm'){v.loop=true;v.autoplay=true;v.preload='auto';}
+    else{v.controls=true;v.preload='none';}
+    v.onerror=fail;
+    slot.innerHTML='';slot.appendChild(v);v.src=src;
+    if(slot.dataset.media==='topfilm')v.addEventListener('loadeddata',()=>{v.play().catch(()=>{});});
+  }else{
+    const img=document.createElement('img');
+    img.loading='lazy';img.decoding='async';
+    img.onerror=fail;
+    slot.innerHTML='';slot.appendChild(img);img.src=src;
+  }
+}
+/* ---------- ЗАПЕКАНИЕ ПРАВОК В ФАЙЛ ---------- */
+function getBaked(){
+  try{const el=document.getElementById('fvs-baked');if(!el)return null;return JSON.parse(el.textContent);}catch(e){return null;}
+}
+function blobToDataURL(b){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(b);});}
+async function downloadBaked(){
+  const t={};document.querySelectorAll('[data-edit]').forEach(el=>t[el.dataset.edit]=el.innerHTML);
+  const c={phone:document.getElementById('c-phone').value,email:document.getElementById('c-email').value,wa:document.getElementById('c-wa').value,max:document.getElementById('c-max').value};
+  const media={};let total=0;let mediaErr=null;
+  try{
+    const all=await loadAllMedia();
+    for(const id in all){const d=await blobToDataURL(all[id]);media[id]=d;total+=d.length;}
+  }catch(e){mediaErr=e;}
+  if(mediaErr||!Object.keys(media).length){
+    if(!confirm('Медиа собрать не удалось'+(mediaErr?': '+mediaErr.message:' — хранилище пусто.')+'\nСкопировать копию БЕЗ фото и видео?'))return;
+  }
+  const baked={v:1,texts:t,contacts:c,media:media};
+  const json=JSON.stringify(baked).replace(/<\//g,'<\\/');
+  if(total>70*1024*1024&&!confirm('Медиа занимают около '+Math.round(total/1048576)+' МБ. GitHub не принимает файлы больше 100 МБ. Продолжить?'))return;
+  let html=PRISTINE_HTML.replace(/<script type="application\/json" id="fvs-baked">[\s\S]*?<\/script>/g,'');
+  html=html.replace(/<script(?![^>]*type="application\/json")/i,m=>injectTag(json)+'\n'+m);
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));
+  a.download='index.html';
+  document.body.appendChild(a);a.click();a.remove();
+  showMsg('Копия скачана: вшито медиа — '+Object.keys(media).length+'. Загрузите её на GitHub как index.html.');
+}
+function injectTag(json){return '<scr'+'ipt type="application/json" id="fvs-baked">'+json+'</scr'+'ipt>';}
+/* появление блоков при прокрутке */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.opacity=1;e.target.style.transform='none';io.unobserve(e.target);}}),{threshold:.1});
+document.querySelectorAll('.svc,.step,.rev,.price-cell').forEach(el=>{el.style.opacity=0;el.style.transform='translateY(16px)';el.style.transition='opacity .6s ease,transform .6s ease';io.observe(el);});
+
+/* ---------- СЕКРЕТНЫЙ ВХОД: пять быстрых касаний по строке (c) в подвале ---------- */
+let _ft=0,_ftT=null;
+document.getElementById('fsecret').addEventListener('click',()=>{
+  _ft++;clearTimeout(_ftT);_ftT=setTimeout(()=>{_ft=0;},2500);
+  if(_ft>=5){_ft=0;enterAdmin();showMsg('Режим правки включён ✔');}
+});
+
+/* старт */
+(async()=>{
+  const baked=getBaked();
+  const hasLocal=!!(localStorage.getItem(TEXT_KEY)||localStorage.getItem(CONT_KEY));
+  if(baked&&!hasLocal){
+    try{
+      const bc=baked.contacts||CONT_DEF;applyContacts(bc);
+      try{document.getElementById('c-phone').value=bc.phone;document.getElementById('c-email').value=bc.email;document.getElementById('c-wa').value=bc.wa;document.getElementById('c-max').value=bc.max;}catch(e){}
+      const t=baked.texts||{};for(const k in t){const el=document.querySelector(`[data-edit="${k}"]`);if(el)el.innerHTML=t[k];}
+      const m=baked.media||{};for(const id in m){const slot=document.querySelector(`[data-media="${id}"]`);if(slot)applyMediaSrc(slot,m[id]);}
+      if(Object.keys(m).length)showMsg('Показано содержимое, запечённое в файл.');
+    }catch(e){loadState();}
+  }else{
+    loadState();
+    try{const all=await loadAllMedia();for(const id in all){const slot=document.querySelector(`[data-media="${id}"]`);if(slot)applyMedia(slot,all[id]);}}catch(e){}
+  }
+  setTimeout(()=>{document.querySelectorAll('[data-media]').forEach(slot=>{if(!slot.classList.contains('has-media')&&slot.dataset.src)applyFileMedia(slot);});},800);
+})();
+</script>
+</body>
+</html>
